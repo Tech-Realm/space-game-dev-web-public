@@ -1,0 +1,8 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: save-tests
+    description: "round trip, v1->v3 migration, corrupt/newer saves backed up"
+    run: "node code/save.test.mjs"
+    expect_exit: 0
+    expect_regex: "SAVE OK"
+    timeout: 120

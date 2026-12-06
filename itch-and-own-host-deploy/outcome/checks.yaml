@@ -1,0 +1,16 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: good-build-packaged
+    description: "fixture game passes, _headers written, zip has index.html at root"
+    run: "rm -rf out/game out/dist && mkdir -p out && cp -R outcome/fixtures/game out/game && python3 code/prep_web_build.py out/game --out out/dist && grep -q require-corp out/game/_headers && echo HEADERS OK"
+    expect_exit: 0
+    expect_regex: "index\\.html at root: True[\\s\\S]*BUILD OK[\\s\\S]*HEADERS OK"
+    timeout: 120
+  - name: absolute-paths-caught
+    description: "a build with /absolute paths fails"
+    run: "rm -rf out/bad && mkdir -p out && cp -R outcome/fixtures/bad out/bad && python3 code/prep_web_build.py out/bad --out out/dist-bad"
+    expect_exit: 1
+    expect_regex: "FAIL absolute path"
+    timeout: 120
+rubric:
+  - "Uploaded zip runs on itch.io; Pages deploy shows `crossOriginIsolated === true` in the console."

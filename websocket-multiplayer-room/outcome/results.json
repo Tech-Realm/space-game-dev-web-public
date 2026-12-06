@@ -1,0 +1,96 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 1.13
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:37:12",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_13363b603a",
+        "secs": 0.82
+      },
+      {
+        "at": "2026-12-04T10:12:58",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_3ad92ea84b",
+        "secs": 0.94
+      },
+      {
+        "at": "2026-12-04T17:58:25",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_594c89f40a",
+        "secs": 1.31
+      },
+      {
+        "at": "2026-12-04T17:58:27",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_c966b99b4c",
+        "secs": 1.32
+      },
+      {
+        "at": "2026-12-04T17:58:28",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_a0b6692321",
+        "secs": 1.51
+      },
+      {
+        "at": "2026-12-04T18:09:56",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_5b5699da3d",
+        "secs": 1.0
+      },
+      {
+        "at": "2026-12-04T18:09:57",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_235d491342",
+        "secs": 1.15
+      },
+      {
+        "at": "2026-12-04T18:09:58",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "node-local",
+        "run": "r_94df83a832",
+        "secs": 0.98
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 1,
+    "reliability": {
+      "ok": 8,
+      "total": 8
+    },
+    "route": "node-local",
+    "run": "r_94df83a832",
+    "secs": 0.98,
+    "total": 1
+  }
+}

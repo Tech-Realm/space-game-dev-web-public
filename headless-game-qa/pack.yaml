@@ -1,0 +1,36 @@
+name: headless-game-qa
+version: 1.0.0
+category: xr-games
+summary: "Smoke-test every level of a browser game headless (Chromium on SwiftShader): loads, no errors, non-blank frame, FPS sample and a screenshot per level, as a report"
+needs:
+  env: []
+  tools: [python3, playwright-python, chromium]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-qa
+routes:
+  - id: local-chromium
+    cost: free
+    run: "python3 code/level_sweep.py http://127.0.0.1:8080/ --levels 1-14"
+    needs: {tools: [python3, playwright-python]}
+  - id: homelab-headless
+    cost: local
+    needs: {tools: [ssh]}
+    note: "run on a headless Linux server (no desktop windows); slow without a GPU"
+outcome: "Smoke-test every level of a browser game headless (Chromium on SwiftShader): loads, no errors, non-blank frame, FPS sample and a screenshot per level, as a report"
+inputs: "see spec/SPEC.md"
+tools: "python3, playwright-python, chromium"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_440e37d3ac, route homelab-headless, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~26.01s local compute per run, API $0 (free route homelab-headless)"
+compatibility: "macOS 15+ with Chromium (Playwright); browsers with WebGL2"
+paid_required: false
+own_route: local-chromium
+authored_by: agent:content

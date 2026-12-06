@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { saveGame, loadGame, memoryStore, fnv1a, CURRENT } from './save.mjs';
+const defaults = { coins: 0, level: { id: 1, best: 0 } };
+const s = memoryStore();
+assert.deepEqual(loadGame(s, defaults).data, defaults, 'empty store gives defaults');
+saveGame(s, { coins: 5, level: { id: 2, best: 10 } });
+assert.equal(loadGame(s, defaults).data.coins, 5);
+const v1 = { name: 'old', level: 4, best: 99 }; s.set('save', JSON.stringify({ v: 1, data: v1, sum: fnv1a(JSON.stringify(v1)) }));
+const r = loadGame(s, defaults); assert.equal(r.migratedFrom, 1); assert.deepEqual(r.data.level, { id: 4, best: 99 }); assert.equal(r.data.coins, 0);
+s.set('save', JSON.stringify({ v: CURRENT, data: { coins: 1 }, sum: 'deadbeef' }));
+const c = loadGame(s, defaults); assert.ok(c.recovered && s.get('save.bak'), 'corrupt save backed up');
+s.set('save', 'not json'); assert.ok(loadGame(s, defaults).recovered);
+const fut = { coins: 1 }; s.set('save', JSON.stringify({ v: CURRENT + 1, data: fut, sum: fnv1a(JSON.stringify(fut)) }));
+assert.equal(loadGame(s, defaults).error, 'newer than game');
+console.log('SAVE OK');

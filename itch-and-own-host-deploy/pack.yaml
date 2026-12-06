@@ -1,0 +1,38 @@
+name: itch-and-own-host-deploy
+version: 1.0.0
+category: xr-games
+summary: "Package a browser game for itch.io (zip with index.html at the root, size and file limits, SharedArrayBuffer setting) and for our own host (Cloudflare Pages with COOP/COEP headers)"
+needs:
+  env: []
+  tools: [python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-deploy
+routes:
+  - id: itch-free
+    cost: free
+    run: "python3 code/prep_web_build.py build --out dist"
+    needs: {tools: [python3]}
+    note: "itch.io HTML5 hosting is free"
+  - id: cloudflare-pages
+    cost: free
+    run: "wrangler pages deploy build --project-name NAME"
+    needs: {tools: [wrangler]}
+    note: "free plan; our own domain"
+outcome: "Package a browser game for itch.io (zip with index.html at the root, size and file limits, SharedArrayBuffer setting) and for our own host (Cloudflare Pages with COOP/COEP headers)"
+inputs: "see spec/SPEC.md"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_d620fecbdc, route itch-free, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.15s local compute per run, API $0 (free route itch-free)"
+compatibility: "any OS with Python 3.9+"
+paid_required: false
+own_route: itch-free
+authored_by: agent:content

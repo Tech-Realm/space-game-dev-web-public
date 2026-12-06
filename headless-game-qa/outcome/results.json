@@ -1,0 +1,96 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 46.13
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:37:00",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_440e37d3ac",
+        "secs": 26.01
+      },
+      {
+        "at": "2026-12-04T10:13:26",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_c5dc75f47c",
+        "secs": 38.24
+      },
+      {
+        "at": "2026-12-04T17:58:57",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_097af73834",
+        "secs": 56.43
+      },
+      {
+        "at": "2026-12-04T17:59:48",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_45ff285bd3",
+        "secs": 50.5
+      },
+      {
+        "at": "2026-12-04T18:00:22",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_79856d8d66",
+        "secs": 34.26
+      },
+      {
+        "at": "2026-12-04T18:10:09",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_75777b4f9a",
+        "secs": 33.1
+      },
+      {
+        "at": "2026-12-04T18:10:54",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_065bb9fd14",
+        "secs": 45.56
+      },
+      {
+        "at": "2026-12-04T18:12:19",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "homelab-headless",
+        "run": "r_b2231e2e73",
+        "secs": 84.94
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 8,
+      "total": 8
+    },
+    "route": "homelab-headless",
+    "run": "r_b2231e2e73",
+    "secs": 84.94,
+    "total": 2
+  }
+}

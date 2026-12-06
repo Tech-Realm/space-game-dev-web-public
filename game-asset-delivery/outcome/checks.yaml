@@ -1,0 +1,8 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: hash-compress-manifest
+    description: "assets hashed, compressible ones gzipped, manifest verified, transfer reduced"
+    run: "rm -rf out/a && python3 code/optimize_assets.py outcome/fixtures/assets --out out/a && python3 code/verify_assets.py out/a"
+    expect_exit: 0
+    expect_regex: "on-the-wire \\d+ bytes \\(([1-4]?\\d)%\\)[\\s\\S]*ASSETS OK 3"
+    timeout: 120

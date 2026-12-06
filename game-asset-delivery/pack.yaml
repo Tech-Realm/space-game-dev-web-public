@@ -1,0 +1,32 @@
+name: game-asset-delivery
+version: 1.0.0
+category: xr-games
+summary: "Make a large WebGL/WASM game load fast: content-hashed file names, precompressed .br/.gz copies, an asset manifest for parallel loading and immutable caching"
+needs:
+  env: []
+  tools: [python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-asset-delivery
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/optimize_assets.py assets --out dist/assets"
+    needs: {tools: [python3]}
+outcome: "Make a large WebGL/WASM game load fast: content-hashed file names, precompressed .br/.gz copies, an asset manifest for parallel loading and immutable caching"
+inputs: "see spec/SPEC.md"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_7cb6cf2890, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.39s local compute per run, API $0 (free route local-python)"
+compatibility: "any OS with Python 3.9+ (brotli optional)"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

@@ -1,0 +1,32 @@
+name: versioned-save-games
+version: 1.0.0
+category: xr-games
+summary: "Save and load game progress with a schema version, step-by-step migrations, a checksum against corruption and a pluggable store (localStorage, file, IndexedDB)"
+needs:
+  env: []
+  tools: [node]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-save
+routes:
+  - id: node-local
+    cost: local
+    run: "node code/save.test.mjs"
+    needs: {tools: [node]}
+outcome: "Save and load game progress with a schema version, step-by-step migrations, a checksum against corruption and a pluggable store (localStorage, file, IndexedDB)"
+inputs: "see spec/SPEC.md"
+tools: "node"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_508d4c7cfc, route node-local, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.04s local compute per run, API $0 (free route node-local)"
+compatibility: "Node 18+ (structuredClone); modern browsers"
+paid_required: false
+own_route: node-local
+authored_by: agent:content

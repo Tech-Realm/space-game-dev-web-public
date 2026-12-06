@@ -1,0 +1,8 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: input-tests
+    description: "action map, edges, dead zone, multi-pad and keyboard priority"
+    run: "node code/input.test.mjs"
+    expect_exit: 0
+    expect_regex: "INPUT OK"
+    timeout: 120

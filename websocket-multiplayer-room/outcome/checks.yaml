@@ -1,0 +1,10 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: room-sync
+    description: "two clients join, inputs drive server state, speed clamped, leave handled"
+    run: "node code/room.test.mjs"
+    expect_exit: 0
+    expect_regex: "ROOM OK"
+    timeout: 60
+rubric:
+  - "Two browsers on different networks stay in sync through wss:// on our host."

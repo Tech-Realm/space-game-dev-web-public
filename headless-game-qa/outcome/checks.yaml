@@ -1,0 +1,16 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: sweep-passes
+    description: "3 fixture levels load and draw, report written"
+    run: "python3 code/level_sweep.py outcome/fixtures/game --levels 1-3 --out out/qa && test -f out/qa/report.md && echo REPORT OK"
+    expect_exit: 0
+    expect_regex: "SWEEP OK 3 levels[\\s\\S]*REPORT OK"
+    timeout: 300
+    network: true
+  - name: sweep-catches-broken-level
+    description: "a level that throws on load is reported as FAIL"
+    run: "python3 code/level_sweep.py outcome/fixtures/game --levels 2,99 --out out/qa-bad --timeout-ms 8000"
+    expect_exit: 1
+    expect_regex: "\\| 99 \\| FAIL[\\s\\S]*SWEEP FAIL 1 of 2"
+    timeout: 300
+    network: true

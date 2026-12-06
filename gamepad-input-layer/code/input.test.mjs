@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { createInput, deadzone } from './input.mjs';
+const pad = (axes = [0, 0], pressed = []) => ({ axes, buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: pressed.includes(i) })) });
+assert.deepEqual(deadzone(0.1, 0.1), [0, 0]);
+const [x] = deadzone(1, 0); assert.ok(Math.abs(x - 1) < 1e-9);
+const inp = createInput();
+inp.poll(new Set([' ']), []); assert.ok(inp.down('jump') && inp.pressed('jump'));
+inp.poll(new Set([' ']), []); assert.ok(inp.down('jump') && !inp.pressed('jump'));
+inp.poll(new Set(), []); assert.ok(inp.released('jump'));
+inp.poll(new Set(), [pad([0, 0], [0])]); assert.ok(inp.pressed('jump'), 'gamepad A = jump');
+inp.poll(new Set(), [pad([0.15, 0])]); assert.deepEqual(inp.axis(), [0, 0], 'drift inside dead zone ignored');
+inp.poll(new Set(), [pad([0.9, 0])]); assert.ok(inp.axis()[0] > 0.8);
+inp.poll(new Set(['ArrowLeft']), [pad([0.9, 0])]); assert.equal(inp.axis()[0], -1, 'keyboard wins over stick');
+inp.poll(new Set(), [pad(), pad([0, 0], [2])]); assert.ok(inp.pressed('fire'), 'second pad with input is used');
+console.log('INPUT OK');

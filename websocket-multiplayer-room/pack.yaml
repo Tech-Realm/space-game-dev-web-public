@@ -1,0 +1,39 @@
+name: websocket-multiplayer-room
+version: 1.0.0
+category: xr-games
+summary: "Run a small authoritative multiplayer room over WebSockets (join, input, server tick, state broadcast, leave) with no dependencies, and know when to move to Colyseus"
+needs:
+  env: []
+  tools: [node]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-multiplayer
+upstream:
+  - {repo: "https://github.com/colyseus/colyseus", license: "MIT", version: "0.16 (route only, not bundled)"}
+routes:
+  - id: node-local
+    cost: local
+    run: "node code/server.mjs 8787"
+    needs: {tools: [node]}
+  - id: colyseus
+    cost: local
+    run: "npm create colyseus-app@latest ./server"
+    needs: {tools: [node, npm]}
+    note: "production rooms (MIT)"
+outcome: "Run a small authoritative multiplayer room over WebSockets (join, input, server tick, state broadcast, leave) with no dependencies, and know when to move to Colyseus"
+inputs: "see spec/SPEC.md"
+tools: "node"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_13363b603a, route node-local, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.82s local compute per run, API $0 (free route node-local)"
+compatibility: "Node 22+ (global WebSocket client in tests); server Node 18+"
+paid_required: false
+own_route: node-local
+authored_by: agent:content

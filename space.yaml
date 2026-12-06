@@ -1,0 +1,9 @@
+id: game-dev-web-public
+title: "Game dev for the web (public packs)"
+category: xr-games
+category_title: "XR & games"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the game-dev-web space: 8 complete public packs."
+license: MIT
+env: []
