@@ -27,14 +27,14 @@ checks:
 
 | when | route | inputs | env | result | secs |
 |---|---|---|---|---|---|
-| 2026-12-04T00:37:00 | homelab-headless | default | darwin-a8f040c2 | PASS | 26.01 |
-| 2026-12-04T10:13:26 | homelab-headless | default | darwin-a8f040c2 | PASS | 38.24 |
-| 2026-12-04T17:58:57 | homelab-headless | default | darwin-a8f040c2 | PASS | 56.43 |
-| 2026-12-04T17:59:48 | homelab-headless | default | darwin-a8f040c2 | PASS | 50.5 |
-| 2026-12-04T18:00:22 | homelab-headless | default | darwin-a8f040c2 | PASS | 34.26 |
-| 2026-12-04T18:10:09 | homelab-headless | default | darwin-a8f040c2 | PASS | 33.1 |
-| 2026-12-04T18:10:54 | homelab-headless | default | darwin-a8f040c2 | PASS | 45.56 |
-| 2026-12-04T18:12:19 | homelab-headless | default | darwin-a8f040c2 | PASS | 84.94 |
+| 2026-12-04T00:37:00 | server-headless | default | darwin-a8f040c2 | PASS | 26.01 |
+| 2026-12-04T10:13:26 | server-headless | default | darwin-a8f040c2 | PASS | 38.24 |
+| 2026-12-04T17:58:57 | server-headless | default | darwin-a8f040c2 | PASS | 56.43 |
+| 2026-12-04T17:59:48 | server-headless | default | darwin-a8f040c2 | PASS | 50.5 |
+| 2026-12-04T18:00:22 | server-headless | default | darwin-a8f040c2 | PASS | 34.26 |
+| 2026-12-04T18:10:09 | server-headless | default | darwin-a8f040c2 | PASS | 33.1 |
+| 2026-12-04T18:10:54 | server-headless | default | darwin-a8f040c2 | PASS | 45.56 |
+| 2026-12-04T18:12:19 | server-headless | default | darwin-a8f040c2 | PASS | 84.94 |
 
 ## Inputs (fixtures)
 

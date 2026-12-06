@@ -39,7 +39,7 @@ Goal: One command that tells whether each level still loads and draws after a ch
 - keys: none
 - tools: python3, playwright-python, chromium
 - tested with: claude-opus-5-5
-- checks: L2 test-verified · 2/2 via homelab-headless · reliability 8/8
+- checks: L2 test-verified · 2/2 via server-headless · reliability 8/8
 
 ### itch-and-own-host-deploy 1.0.0
 

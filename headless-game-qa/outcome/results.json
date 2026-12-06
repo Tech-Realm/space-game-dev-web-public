@@ -13,7 +13,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_440e37d3ac",
         "secs": 26.01
       },
@@ -22,7 +22,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_c5dc75f47c",
         "secs": 38.24
       },
@@ -31,7 +31,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_097af73834",
         "secs": 56.43
       },
@@ -40,7 +40,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_45ff285bd3",
         "secs": 50.5
       },
@@ -49,7 +49,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_79856d8d66",
         "secs": 34.26
       },
@@ -58,7 +58,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_75777b4f9a",
         "secs": 33.1
       },
@@ -67,7 +67,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_065bb9fd14",
         "secs": 45.56
       },
@@ -76,7 +76,7 @@
         "env": "darwin-a8f040c2",
         "inputs": "default",
         "ok": true,
-        "route": "homelab-headless",
+        "route": "server-headless",
         "run": "r_b2231e2e73",
         "secs": 84.94
       }
@@ -88,7 +88,7 @@
       "ok": 8,
       "total": 8
     },
-    "route": "homelab-headless",
+    "route": "server-headless",
     "run": "r_b2231e2e73",
     "secs": 84.94,
     "total": 2

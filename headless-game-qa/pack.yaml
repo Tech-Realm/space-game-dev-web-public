@@ -17,7 +17,7 @@ routes:
     cost: free
     run: "python3 code/level_sweep.py http://127.0.0.1:8080/ --levels 1-14"
     needs: {tools: [python3, playwright-python]}
-  - id: homelab-headless
+  - id: server-headless
     cost: local
     needs: {tools: [ssh]}
     note: "run on a headless Linux server (no desktop windows); slow without a GPU"
@@ -27,9 +27,9 @@ tools: "python3, playwright-python, chromium"
 compute: own
 domain_knowledge: "spec/SPEC.md"
 verification: "outcome/checks.yaml"
-evidence: "outcome/results.json (run r_440e37d3ac, route homelab-headless, 2026-12-04; 2 checks passed)"
+evidence: "outcome/results.json (run r_440e37d3ac, route server-headless, 2026-12-04; 2 checks passed)"
 reliability: "1/1"
-cost: "measured: ~26.01s local compute per run, API $0 (free route homelab-headless)"
+cost: "measured: ~26.01s local compute per run, API $0 (free route server-headless)"
 compatibility: "macOS 15+ with Chromium (Playwright); browsers with WebGL2"
 paid_required: false
 own_route: local-chromium
